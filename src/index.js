@@ -14,6 +14,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(helmet());
 app.use(cors());
+app.set("trust proxy", 1);
 app.use(rateLimit({ windowMs: 60000, max: 200 }));
 app.use(express.json({ limit: "10mb" }));
 
